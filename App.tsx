@@ -1,20 +1,31 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { View, StyleSheet, Text } from 'react-native';
+import TaskInput from './components/TaskInput';
+import TaskList from './components/TaskList';
+import { useTasks } from './components/UseTasks';
+
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+const { tasks, input, setInput, addTask, toggleTask } = useTasks();
+
+
+return (
+<View style={styles.container}>
+<Text style={styles.header}>Todo List</Text>
+<TaskInput input={input} setInput={setInput} addTask={addTask} />
+<TaskList tasks={tasks} toggleTask={toggleTask} />
+</View>
+);
 }
 
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+container: {
+  flex: 1,
+  padding: 20,
+  marginTop: 40,
+  backgroundColor: '#ffffff'
+ },
+header: { fontSize: 26, fontWeight: 'bold', marginBottom: 20 },
 });
+
