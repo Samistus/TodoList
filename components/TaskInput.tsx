@@ -18,7 +18,7 @@ placeholder="New task"
 value={input}
 onChangeText={setInput}
 />
-<Button title="Save" onPress={addTask} />
+<Button title="Add" onPress={addTask} />
 </View>
 );
 }

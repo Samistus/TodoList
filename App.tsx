@@ -2,18 +2,17 @@ import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 import TaskInput from './components/TaskInput';
 import TaskList from './components/TaskList';
-import { useTasks } from './components/UseTasks';
+import { useTodos } from './hooks/useTodos';
 
 
 export default function App() {
-const { tasks, input, setInput, addTask, toggleTask } = useTasks();
-
+const { state, input, setInput, addTodo, toggleTodo, removeTodo } = useTodos();
 
 return (
 <View style={styles.container}>
-<Text style={styles.header}>Todo List</Text>
-<TaskInput input={input} setInput={setInput} addTask={addTask} />
-<TaskList tasks={tasks} toggleTask={toggleTask} />
+<Text style={styles.header}>Todo List (useReducer)</Text>
+<TaskInput input={input} setInput={setInput} addTask={addTodo} />
+<TaskList tasks={state} toggleTask={toggleTodo} removeTask={removeTodo} />
 </View>
 );
 }
